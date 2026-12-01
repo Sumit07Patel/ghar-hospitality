@@ -181,6 +181,27 @@ const whyUs = () => FIRM.why && FIRM.why.length ? `
     </div>
   </section>` : "";
 
+/* Resident reviews. Sample (demo) reviews never render on the live domain. */
+function reviews() {
+  if (typeof REVIEWS === "undefined" || !REVIEWS.items.length) return "";
+  if (REVIEWS.sample && LIVE_HOSTS.includes(location.hostname)) return "";
+  const pgName = (id) => { const p = PGS.find((x) => x.id === id); return p ? shortName(p) : ""; };
+  const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  return `
+  <section class="section" id="reviews">
+    <div class="container">
+      ${head("Reviews", `Our trusted <em>residents</em>`, "Students and working professionals who made our PGs their home in Surat.")}
+      <div class="reviews">${REVIEWS.items.map((r) => `
+        <figure class="review reveal">
+          <span class="stars" aria-label="${r.stars} out of 5 stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+          <blockquote>${esc(r.text)}</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">${esc(initials(r.name))}</span><span><strong>${esc(r.name)}</strong><small>${esc(r.role)}${pgName(r.pg) ? ` · ${esc(pgName(r.pg))}` : ""}</small></span></figcaption>
+        </figure>`).join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
 const steps = () => `
   <section class="section" id="how">
     <div class="container">
@@ -258,6 +279,7 @@ function renderHome() {
 
     ${hospitality(r)}
     ${whyUs()}
+    ${reviews()}
     ${steps()}
   </main>
   ${footer(null)}

@@ -92,3 +92,26 @@ const FACILITIES = {
   biometric: { label: "Biometric lock",            icon: "finger" },
   washer:    { label: "Washing machine for self-laundry", short: "Self-laundry", icon: "washer" },
 };
+
+// Resident reviews shown on the home page.
+// sample: true = DEMO reviews written for the client preview. They are hidden on the live
+// domain (see LIVE_HOSTS). Replace with real Google reviews, then set sample: false.
+const REVIEWS = {
+  sample: true,
+  title: "Our trusted residents",
+  items: [
+    { name: "Priya S.", role: "Student", pg: "vardan-living", stars: 5,
+      text: "My parents were worried about me moving to Surat alone. After visiting Vardan Living with them, they were relaxed. Biometric entry, CCTV and the rooms are cleaned every day." },
+    { name: "Rohit M.", role: "Working professional", pg: "vistara-living", stars: 5,
+      text: "Having my own bathroom was the main reason I picked Vistara Living. Hot water is always there and the Wi-Fi is good enough for my work calls." },
+    { name: "Ankit P.", role: "Student", pg: "apna-ghar", stars: 5,
+      text: "Apna Ghar is peaceful and feels like home. Getting to college and the market is easy from Gujarat Gas Circle." },
+    { name: "Sneha R.", role: "Working professional", pg: "vardan-living", stars: 5,
+      text: "Fast Wi-Fi, a washing machine for my own laundry, and the team picks up when you call. Exactly what I needed after a long day." },
+    { name: "Karan D.", role: "Student", pg: "vistara-living", stars: 4,
+      text: "Clean rooms and a lovely view of Badrinarayan Temple from the building. I'd recommend visiting first like I did." },
+    { name: "Meera J.", role: "Working professional", pg: "apna-ghar", stars: 5,
+      text: "Bright, comfortable room and a quiet building. The staff are friendly and sort things out quickly whenever I call." },
+  ],
+};
+const LIVE_HOSTS = ["gharhospitality.in", "www.gharhospitality.in"];

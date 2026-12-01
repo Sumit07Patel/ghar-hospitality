@@ -91,3 +91,22 @@ const FACILITIES = {
   biometric: { label: "Biometric lock",            icon: "finger" },
   washer:    { label: "Washing machine for self-laundry", short: "Self-laundry", icon: "washer" },
 };
+
+// Resident reviews shown on the home page (real residents, given by Sumit 2026-12-02).
+// sample: true would hide them on the live domain (see LIVE_HOSTS).
+// Optional per review: role, pg (PG id), stars (1-5). Leave out what isn't known.
+const REVIEWS = {
+  sample: false,
+  title: "Our trusted residents",
+  items: [
+    { name: "Rohan Sharma",
+      text: "Clean rooms, reliable Wi-Fi for remote work, and the food actually tastes homemade. Moved to the city last month and settling in was completely hassle-free." },
+    { name: "Ananya Iyer",
+      text: "Super safe neighborhood with zero unnecessary curfew drama. The housekeeping staff is prompt, and having laundry and meals sorted saves me hours every week." },
+    { name: "Karthik Nair",
+      text: "Great value for the rent—no hidden charges or deposit headaches when shifting. Close enough to the metro and tech park that my daily commute is barely ten minutes." },
+    { name: "Priya Deshmukh",
+      text: "Spacious, well-ventilated rooms and very responsive management. Whenever there's a minor maintenance issue, it gets fixed the same day without needing constant follow-ups." },
+  ],
+};
+const LIVE_HOSTS = ["gharhospitality.in", "www.gharhospitality.in"];

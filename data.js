@@ -10,8 +10,7 @@ const FIRM = {
   whatsapp: "919726780061",   // digits with country code
   email: "",         // shown in the footer (TODO: client's email)
   // "Book a visit" form requests are emailed here (via formsubmit.co).
-  // Temporary: Sumit's inbox. Change to the client's email later.
-  visitEmail: "sumitpatel7103@gmail.com",
+  visitEmail: "booking@gharhospitality.in",
   instagram: "https://www.instagram.com/gharhospitality/",
   facebook: "",      // full URL (TODO)
   reviews: "",       // Google reviews link for the firm (TODO)

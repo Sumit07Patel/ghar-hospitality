@@ -23,7 +23,7 @@ Preview server `girls-pg` in `D:\Claude\.claude\launch.json` → http://localhos
 
 ## Contact and forms
 - Phone/WhatsApp +91 97267 80061, Instagram @gharhospitality (in `data.js` FIRM and the coming-soon `CONTACT` block).
-- "Book a visit" buttons jump to the `#enquire` form, which posts to formsubmit.co (`FIRM.visitEmail`, temporarily Sumit's inbox; swap to the client's later). FormSubmit needs a one-time activation click per address.
+- "Book a visit" buttons jump to the `#enquire` form, which posts to formsubmit.co (`FIRM.visitEmail` = booking@gharhospitality.in, GoDaddy mail, DNS in Cloudflare). FormSubmit needs a one-time activation click per address.
 - WhatsApp links/chips open the client's chat with a short pre-typed message.
 - Photos: `Images/Vistara/*`, `Images/ApnaGhar/*`. Vardan has none yet.
 

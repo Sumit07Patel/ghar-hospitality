@@ -68,7 +68,7 @@ const head = (kicker, title, lead, cls = "") => `
 /* A. Navbar */
 function nav(pg) {
   const base = pg ? "index.html" : "";
-  const links = [[`${base}#residences`, "Our PGs"], ["#amenities", "Amenities"], [`${base}#safety`, "Safety"], ["#enquire", "Book a visit"]];
+  const links = [[`${base}#home`, "Home"], [`${base}#residences`, "Our PGs"], ["#amenities", "Amenities & safety"], ["#enquire", "Book a visit"]];
   return `
   <div class="nav-wrap"><div class="container">
     <header class="nav">
@@ -186,25 +186,60 @@ const whyUs = () => FIRM.why && FIRM.why.length ? `
     </div>
   </section>` : "";
 
-/* Resident reviews. Sample (demo) reviews never render on the live domain. */
+/* Resident reviews: one quote at a time. Swipe/scroll, arrows or dots; auto-advances. */
 function reviews() {
   if (typeof REVIEWS === "undefined" || !REVIEWS.items.length) return "";
   if (REVIEWS.sample && LIVE_HOSTS.includes(location.hostname)) return "";
   const pgName = (id) => { const p = PGS.find((x) => x.id === id); return p ? shortName(p) : ""; };
-  const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const items = REVIEWS.items, many = items.length > 1;
   return `
   <section class="section" id="reviews">
     <div class="container">
-      ${head("Reviews", `Our trusted <em>residents</em>`, "Students and working professionals who made our PGs their home in Surat.")}
-      <div class="reviews">${REVIEWS.items.map((r) => `
-        <figure class="review reveal">
-          ${r.stars ? `<span class="stars" aria-label="${r.stars} out of 5 stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>` : ""}
-          <blockquote>${esc(r.text)}</blockquote>
-          <figcaption><span class="avatar" aria-hidden="true">${esc(initials(r.name))}</span><span><strong>${esc(r.name)}</strong>${[r.role, pgName(r.pg)].filter(Boolean).length ? `<small>${[r.role, pgName(r.pg)].filter(Boolean).map(esc).join(" · ")}</small>` : ""}</span></figcaption>
-        </figure>`).join("")}
+      ${head("Reviews", "Residents who <em>trust us</em>", "")}
+      <div class="quotes reveal" role="region" aria-roledescription="carousel" aria-label="Resident reviews">
+        <span class="q-mark" aria-hidden="true">&ldquo;</span>
+        <div class="q-track" tabindex="0">${items.map((r, i) => `
+          <figure class="q-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${items.length}">
+            ${r.stars ? `<span class="stars" aria-label="${r.stars} out of 5 stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>` : ""}
+            <blockquote>${esc(r.text)}</blockquote>
+            <figcaption><strong>${esc(r.name)}</strong>${[r.role, pgName(r.pg)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join("")}</figcaption>
+          </figure>`).join("")}
+        </div>
+        ${many ? `<div class="q-ctrl">
+          <button type="button" class="q-btn" data-dir="-1" aria-label="Previous review"><span aria-hidden="true">&larr;</span></button>
+          <div class="q-dots">${items.map((_, i) => `<button type="button" aria-label="Review ${i + 1}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>
+          <button type="button" class="q-btn" data-dir="1" aria-label="Next review"><span aria-hidden="true">&rarr;</span></button>
+        </div>` : ""}
       </div>
     </div>
   </section>`;
+}
+
+function bindQuotes() {
+  const box = document.querySelector(".quotes"), track = box && box.querySelector(".q-track");
+  if (!track) return;
+  const slides = [...track.children], dots = [...box.querySelectorAll(".q-dots button")];
+  if (slides.length < 2) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, timer = 0, hold = false, seen = false;
+  const go = (i) => { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft - track.offsetLeft, behavior: still ? "auto" : "smooth" }); };
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const start = () => { stop(); if (!still && !hold && seen && !document.hidden) timer = setInterval(() => go(cur + 1), 7000); };
+  track.addEventListener("scroll", () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i !== cur) { cur = i; start(); }
+    dots.forEach((d, j) => d.toggleAttribute("aria-current", j === cur));
+  }, { passive: true });
+  box.querySelectorAll(".q-btn").forEach((b) => b.addEventListener("click", () => { go(cur + Number(b.dataset.dir)); start(); }));
+  dots.forEach((d, i) => d.addEventListener("click", () => { go(i); start(); }));
+  track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); } });
+  const pause = () => { hold = true; stop(); }, resume = () => { hold = false; start(); };
+  box.addEventListener("mouseenter", pause); box.addEventListener("mouseleave", resume);
+  box.addEventListener("focusin", pause); box.addEventListener("focusout", resume);
+  track.addEventListener("touchstart", stop, { passive: true }); track.addEventListener("touchend", start, { passive: true });
+  document.addEventListener("visibilitychange", start);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { seen = en.isIntersecting; start(); }, { threshold: .5 }).observe(box);
+  else { seen = true; start(); }
 }
 
 const steps = () => `
@@ -261,7 +296,7 @@ function renderHome() {
   document.body.innerHTML = `
   ${nav()}
   <main>
-    <section class="hero dark-sec">
+    <section class="hero dark-sec" id="home">
       <div class="container hero-grid">
         <div class="hero-copy">
           ${eyebrow(`${FIRM.name} · Since 2023`)}
@@ -497,5 +532,6 @@ document.addEventListener("click", (e) => {
   bindForm();
   bindRoute();
   bindSwipe();
+  bindQuotes();
   revealOnScroll();
 })();

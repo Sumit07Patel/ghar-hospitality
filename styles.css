@@ -374,3 +374,9 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .dark-sec .gallery-hint { color: var(--on-dark-muted); }
 .dark-sec .ph { background-color: #1D2024; background-image: repeating-linear-gradient(135deg, rgba(247,247,245,.04) 0 14px, transparent 14px 28px); }
 .dark-sec .pg-card .ph, .dark-sec .tile .ph { background-color: #EEEAE3; background-image: repeating-linear-gradient(135deg, rgba(14,16,19,.03) 0 14px, transparent 14px 28px); }
+
+/* Google reviews link on PG pages */
+.g-rev { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(247,247,245,.25); color: var(--on-dark); text-decoration: none; font-size: .9rem; font-weight: 500; }
+.g-rev .svg:first-child { color: #F2C14E; }
+.g-rev .svg { width: 16px; height: 16px; }
+.g-rev:hover, .g-rev:focus-visible { border-color: var(--brass-light); }

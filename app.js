@@ -92,6 +92,11 @@ function rating(pg) {
   return `<a class="rating" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`;
 }
 
+/* Google reviews link for a PG: its own listing link (pg.reviews) when added,
+   otherwise a Google Maps search for the PG by name and area. */
+const googleHref = (pg) => pg.reviews ||
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${pg.name}, ${(pg.locality || pg.area).replace(/,?\s*Surat$/i, "")}, Surat`)}`;
+
 /* C. Equal-weight residence card */
 function pgCard(pg, i) {
   const feats = [...pg.facilities.filter((k) => FACILITIES[k]).map((k) => FACILITIES[k].short || FACILITIES[k].label), ...(pg.highlights || [])];
@@ -289,6 +294,7 @@ function renderPG(pg) {
           <h1>${esc(pg.name)}</h1>
           <p class="lead">${esc(pg.pitch)}</p>
           <div class="btn-row">${visitBtn(pg, "btn-primary", "Book a visit")}${callBtn(pg)}</div>
+          <a class="g-rev" href="${esc(googleHref(pg))}" target="_blank" rel="noopener">${icon("star")}<span>${pg.reviews ? "Reviews on Google" : "Find us on Google"}</span>${icon("arrow")}</a>
           ${quickAsk(pg, "on-dark")}
           ${trust.length ? `<ul class="trust">${trust.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </div>

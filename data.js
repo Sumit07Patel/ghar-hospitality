@@ -3,70 +3,89 @@
 
 const FIRM = {
   name: "Ghar Hospitality",
-  tagline: "Safe, comfortable PGs in Surat",
-  intro: "Well-kept homes in prime locations, with CCTV, biometric entry and daily cleaning. Pick a PG to see photos and location.",
+  tagline: "More than a PG, a place to call home",
+  intro: "Comfortable, safe PGs in Surat for students and working professionals. Feel at home, even when you're away from home.",
   logo: "",          // e.g. "assets/img/logo.png"
-  phone: "",         // e.g. "+919876543210"  (TODO: from Sumit)
-  whatsapp: "",      // digits with country code, e.g. "919876543210"  (TODO)
-  email: "",         // TODO
-  instagram: "",     // full URL (TODO)
+  phone: "+91 97267 80061",
+  whatsapp: "919726780061",   // digits with country code
+  email: "",         // shown in the footer (TODO: client's email)
+  // "Book a visit" form requests are emailed here (via formsubmit.co).
+  // Temporary: Sumit's inbox. Change to the client's email later.
+  visitEmail: "sumitpatel7103@gmail.com",
+  instagram: "https://www.instagram.com/gharhospitality/",
   facebook: "",      // full URL (TODO)
   reviews: "",       // Google reviews link for the firm (TODO)
   rating: "",        // e.g. "4.8" — only the real Google rating (TODO)
   reviewCount: "",   // e.g. "35" — real count only (TODO)
+  // "Why choose us" points (from the owner's message)
+  why: [
+    ["home", "Comfortable living spaces", "Clean, bright rooms that feel like home."],
+    ["pin", "Convenient locations", "Close to major places in Adajan and around Surat."],
+    ["shield", "Security-focused", "CCTV and biometric locks at our PGs."],
+    ["users", "For students and professionals", "Room options to suit your budget and lifestyle."],
+    ["sparkle", "Freedom and flexibility", "Live your way, on your own terms."],
+    ["phone", "Dedicated support", "A team you can call or WhatsApp for help."],
+  ],
 };
 
 const PGS = [
   {
+    id: "vistara-living",
+    name: "Vistara Living",
+    type: "",           // shown as a tag on the card and page; "" if not a girls-only PG
+    area: "Adajan Char Rasta",
+    pitch: "Rooms with their own toilet and bathroom near Adajan Char Rasta, with a direct view of Badrinarayan Temple.",
+    locality: "Near Adajan Char Rasta, Surat",
+    address: "Near Adajan Char Rasta, Adajan, Surat",
+    mapQuery: "Adajan Char Rasta, Surat",
+    facilities: ["attached", "hotwater", "wifiStd", "cctv", "biometric"],
+    highlights: ["Direct view of Badrinarayan Temple"],
+    nearby: ["Adajan Char Rasta", "Badrinarayan Temple"],
+    reviews: "",
+    photos: ["Images/Vistara/OutsideView.jpeg", "Images/Vistara/2.jpeg", "Images/Vistara/3.jpeg", "Images/Vistara/1.jpeg",
+             "Images/Vistara/4.jpeg", "Images/Vistara/5.jpeg", "Images/Vistara/6.jpeg"],
+    phone: "", whatsapp: "", // leave empty to use the firm's numbers
+  },
+  {
+    id: "apna-ghar",
+    name: "Apna Ghar PG",
+    type: "",
+    area: "Gujarat Gas Circle",
+    pitch: "Comfortable rooms in a peaceful, homely place near Gujarat Gas Circle, well connected to major locations.",
+    locality: "Near Gujarat Gas Circle, Surat",
+    address: "Near Gujarat Gas Circle, Adajan, Surat",
+    mapQuery: "Gujarat Gas Circle, Surat",
+    facilities: [],
+    highlights: ["Comfortable rooms", "Good connectivity", "Peaceful, homely place", "For students and professionals"],
+    nearby: ["Gujarat Gas Circle"],
+    reviews: "",
+    photos: ["Images/ApnaGhar/3.jpeg", "Images/ApnaGhar/1.jpeg", "Images/ApnaGhar/2.jpeg", "Images/ApnaGhar/4.jpeg",
+             "Images/ApnaGhar/5.jpeg", "Images/ApnaGhar/6.jpeg"],
+    phone: "", whatsapp: "",
+  },
+  {
     id: "vardan-living",
     name: "Vardan Living Girls PG",
-    type: "Girls PG",   // shown as a tag on the card and page; "" if not a girls-only PG
+    type: "Girls PG",
     area: "Adajan",
     pitch: "Prime location on Anand Mahal Road, Adajan, close to daily needs, hospitals and BRTS.",
     locality: "Anand Mahal Road, near Neelkanth Society, Adajan",
     address: "Gail Tower, near Neelkanth Society, Anand Mahal Road, Palanpur Patia, Adajan, Surat 395009",
     mapQuery: "Gail Tower, Anand Mahal Road, Palanpur Patia, Adajan, Surat",
     facilities: ["wifi", "cleaning", "hotwater", "cctv", "biometric", "washer"],
+    highlights: [],
     // Names only. Add distances once confirmed on the map.
     nearby: ["Adajan Patia", "Anand Mahal Road BRTS stop", "Palanpur Patia", "Shalby Hospital, Adajan", "Gujarat Gas Circle"],
     reviews: "",     // Google reviews / Maps listing URL (TODO)
-    photos: [],      // e.g. ["assets/img/vardan/front.jpg", ...] (TODO)
-    phone: "", whatsapp: "", // leave empty to use the firm's numbers
-  },
-  {
-    id: "pg-1",
-    name: "PG 1",        // TODO: real name from client
-    type: "",                // TODO: e.g. "Girls PG", "Boys PG", "Co-living"
-    area: "Surat",
-    pitch: "Details for this PG are coming soon. Call us to know more.",
-    address: "",
-    mapQuery: "",
-    facilities: [],          // TODO: confirm facilities
-    nearby: [],
-    reviews: "",
-    photos: [],
+    photos: [],      // TODO: photos from client
     phone: "", whatsapp: "",
-    placeholder: true,
-  },
-  {
-    id: "pg-2",
-    name: "PG 2",        // TODO: real name from client
-    type: "",                // TODO: e.g. "Girls PG", "Boys PG", "Co-living"
-    area: "Surat",
-    pitch: "Details for this PG are coming soon. Call us to know more.",
-    address: "",
-    mapQuery: "",
-    facilities: [],          // TODO: confirm facilities
-    nearby: [],
-    reviews: "",
-    photos: [],
-    phone: "", whatsapp: "",
-    placeholder: true,
   },
 ];
 
 const FACILITIES = {
+  attached:  { label: "Personal toilet & bathroom in every room", short: "Own bathroom", icon: "drop" },
   wifi:      { label: "100 Mbps Wi-Fi",            short: "100 Mbps Wi-Fi", icon: "wifi" },
+  wifiStd:   { label: "Wi-Fi",                     icon: "wifi" },
   cleaning:  { label: "Daily room cleaning",       short: "Daily housekeeping", icon: "sparkle" },
   hotwater:  { label: "24/7 hot water",            short: "24/7 hot water", icon: "drop" },
   cctv:      { label: "CCTV security",             icon: "camera" },

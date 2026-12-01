@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghar Hospitality | PGs in Surat · Website coming soon</title>
+<meta name="description" content="Ghar Hospitality runs safe, comfortable PGs in Surat, including Vardan Living Girls PG in Adajan. Our full website is coming soon.">
+<meta name="theme-color" content="#F8F6F2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ghar Hospitality">
+<meta property="og:title" content="Ghar Hospitality | PGs in Surat">
+<meta property="og:description" content="Safe, comfortable PGs in Surat, including a girls-only PG in Adajan. Full website coming soon.">
+<meta property="og:locale" content="en_IN">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F6F2; --card: #FFFFFF; --line: #E7E2DA;
+    --ink: #0E1013; --muted: #5E636B; --accent: #0F7A66;
+    --pad: clamp(18px, 5vw, 40px);
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
+  a { color: inherit; }
+  p { margin: 0; }
+  h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: clamp(28px, 6vw, 56px) var(--pad); }
+
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .brand { font-family: var(--serif); font-size: clamp(1.3rem, 5vw, 1.6rem); font-weight: 600; text-decoration: none; white-space: nowrap; line-height: 1.2; }
+  @media (max-width: 380px) { .badge { font-size: .64rem; padding: 5px 10px; letter-spacing: .12em; } }
+  .badge { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: var(--card); white-space: nowrap; }
+
+  .hero { padding-block: clamp(56px, 11vw, 112px) clamp(40px, 7vw, 72px); max-width: 720px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--accent); }
+  .hero h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); margin-top: 18px; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .lead { margin-top: 20px; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.12rem); max-width: 56ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; border: 1px solid var(--ink); }
+  .btn.primary { background: var(--ink); color: #F7F7F5; }
+  .btn.ghost { background: transparent; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .grid { grid-template-columns: 1.4fr 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(22px, 4vw, 32px); }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: #EAF4F1; border-radius: 999px; padding: 4px 12px; }
+  .card h2 { font-size: clamp(1.9rem, 5vw, 2.4rem); margin-top: 14px; }
+  .card .muted { color: var(--muted); margin-top: 10px; }
+  .addr { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .95rem; }
+  .addr strong { display: block; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .maplink { display: inline-block; margin-top: 10px; font-weight: 600; font-size: .92rem; color: var(--accent); }
+  ul.facilities { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  ul.facilities li { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+  ul.facilities li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .side h3 { font-size: 1.6rem; }
+  .side p { color: var(--muted); margin-top: 10px; }
+  .side .count { font-family: var(--serif); font-size: 3.4rem; line-height: 1; color: var(--accent); }
+
+  footer { margin-top: clamp(48px, 8vw, 80px); padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--muted); font-size: .88rem; }
+  footer .links { display: flex; gap: 18px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > * { animation: rise .6s ease both; }
+    .hero > *:nth-child(2) { animation-delay: .12s; }
+    .hero > *:nth-child(3) { animation-delay: .24s; }
+    .hero > *:nth-child(4) { animation-delay: .36s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">Ghar Hospitality</a>
+    <span class="badge">Coming soon</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">PGs in Surat</span>
+      <h1>A safe, comfortable home. <em>Our new website is on its way.</em></h1>
+      <p class="lead">Ghar Hospitality runs well-kept PGs in prime Surat locations, with CCTV, biometric entry and daily cleaning. Full photos and details are coming soon. Until then, reach out for room options and pricing.</p>
+      <div class="actions" id="actions">
+        <a class="btn primary" id="cta-call" hidden>Call for room options &amp; pricing</a>
+        <a class="btn ghost" id="cta-wa" target="_blank" rel="noopener" hidden>WhatsApp us</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Gail+Tower%2C+Anand+Mahal+Road%2C+Palanpur+Patia%2C+Adajan%2C+Surat" target="_blank" rel="noopener" id="cta-map">Find us on the map</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Our PGs">
+      <article class="card">
+        <span class="tag">Girls PG · Adajan</span>
+        <h2>Vardan Living Girls PG</h2>
+        <p class="muted">Prime location on Anand Mahal Road, Adajan, close to daily needs, hospitals and BRTS. Managed by Ghar Hospitality since 2023.</p>
+        <ul class="facilities">
+          <li>100 Mbps Wi-Fi</li>
+          <li>Daily room cleaning</li>
+          <li>24/7 hot water</li>
+          <li>CCTV security</li>
+          <li>Biometric lock</li>
+          <li>Washing machine for self-laundry</li>
+        </ul>
+        <p class="addr"><strong>Address</strong>Gail Tower, near Neelkanth Society, Anand Mahal Road, Palanpur Patia, Adajan, Surat 395009</p>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Gail+Tower%2C+Anand+Mahal+Road%2C+Palanpur+Patia%2C+Adajan%2C+Surat" target="_blank" rel="noopener">Open in Google Maps →</a>
+      </article>
+
+      <aside class="card side">
+        <span class="count">3</span>
+        <h3>PGs across Surat</h3>
+        <p>Details of our other two PGs will be on the full website soon. Get in touch to know more about them today.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> Ghar Hospitality, Surat</span>
+    <span class="links" id="social"></span>
+  </footer>
+</div>
+
+<script>
+  // Fill these in when the client sends them. Empty values stay hidden.
+  const CONTACT = {
+    phone: "+91 97267 80061",
+    whatsapp: "919726780061",
+    email: "",
+    instagram: "https://www.instagram.com/gharhospitality/",
+    facebook: "",   // full URL
+  };
+
+  const show = (id, href) => { const el = document.getElementById(id); el.href = href; el.hidden = false; };
+  if (CONTACT.phone) show("cta-call", "tel:" + CONTACT.phone.replace(/\s/g, ""));
+  if (CONTACT.whatsapp) show("cta-wa", "https://wa.me/" + CONTACT.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi, I'd like to know about room options at Ghar Hospitality."));
+
+  const social = document.getElementById("social");
+  [["Email", CONTACT.email && "mailto:" + CONTACT.email], ["Instagram", CONTACT.instagram], ["Facebook", CONTACT.facebook]]
+    .filter(([, href]) => href)
+    .forEach(([label, href]) => {
+      const a = document.createElement("a");
+      a.textContent = label; a.href = href;
+      if (!href.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
+      social.appendChild(a);
+    });
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -37,7 +37,8 @@ function waHref(pg, visit, custom) {
 }
 const ext = (href) => href.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
 const callBtn = (pg, cls = "btn-outline", label = "Call now") => `<a class="btn ${cls}" href="${telHref(pg)}">${icon("phone")}<span>${label}</span></a>`;
-const visitBtn = (pg, cls = "btn-primary", label = "Book a visit") => { const h = waHref(pg, true); return `<a class="btn ${cls}" href="${h}"${ext(h)}>${label}</a>`; };
+// "Book a visit" goes to the visit form (emailed via formsubmit.co)
+const visitBtn = (pg, cls = "btn-primary", label = "Book a visit") => `<a class="btn ${cls}" href="#enquire">${label}</a>`;
 const waLink = (pg, cls, label) => { const h = waHref(pg); return `<a class="${cls}" href="${h}"${ext(h)}>${icon("wa")}<span>${label}</span></a>`; };
 
 /* WhatsApp quick questions: each chip opens WhatsApp with the question typed */
@@ -93,7 +94,8 @@ function rating(pg) {
 
 /* C. Equal-weight residence card */
 function pgCard(pg, i) {
-  const spec = pg.facilities.slice(0, 3).map((k) => FACILITIES[k] && `<li>${esc(FACILITIES[k].short || FACILITIES[k].label)}</li>`).join("");
+  const feats = [...pg.facilities.filter((k) => FACILITIES[k]).map((k) => FACILITIES[k].short || FACILITIES[k].label), ...(pg.highlights || [])];
+  const spec = feats.slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join("");
   return `
   <article class="pg-card reveal" data-area="${esc(pg.placeholder ? "" : pg.area)}">
     <div class="pg-photo">${media(pg.photos[0], pg.name)}<span class="hood">${esc(pg.placeholder ? "Surat" : pg.area)}</span>${pg.type ? `<span class="tag">${esc(pg.type)}</span>` : ""}</div>
@@ -134,14 +136,15 @@ function residences(list, withFilter) {
 /* D. Amenities (tabs) + Safety (accordion) */
 function hospitality(r) {
   const tabs = [
-    ["comfort", "Comfort", "Room", "Rooms kept fresh, every day", "Daily room cleaning and hot water round the clock."],
-    ["study", "Study & work", "Study corner", "Fast internet for study and work", "100 Mbps Wi-Fi for online classes, video calls and streaming."],
-    ["laundry", "Laundry", "Laundry area", "Laundry on your own time", "A washing machine at the PG for easy self-laundry."],
+    ["privacy", "Privacy", "Vistara Living room", "Your own toilet and bathroom", "Every room at Vistara Living has a personal toilet and bathroom, with hot water 24×7."],
+    ["study", "Study & work", "Room at Vistara Living", "Wi-Fi for study and work", "Wi-Fi for online classes and video calls, with 100 Mbps at Vardan Living."],
+    ["comfort", "Comfort", "Apna Ghar PG room", "Peaceful, homely rooms", "Bright, comfortable rooms at Apna Ghar PG, with daily cleaning and self-laundry at Vardan Living."],
   ];
+  const tabPhotos = [r && r.photos[2], r && r.photos[5], (PGS.find((p) => p.id === "apna-ghar") || {photos: []}).photos[0]];
   const girls = PGS.filter((p) => p.type && /girls/i.test(p.type));
   const safety = [
     ["finger", "Biometric lock", "Entry is by biometric lock, so there are no shared keys to lose or copy."],
-    ["camera", "CCTV cameras", "CCTV cameras add a second layer of security at the property."],
+    ["camera", "CCTV cameras", "CCTV cameras add a second layer of security at Vistara Living and Vardan Living."],
     girls.length && ["users", "Girls-only PG", `${girls.map((p) => shortName(p)).join(" and ")} ${girls.length === 1 ? "is a girls-only PG" : "are girls-only PGs"}.`],
     ["shield", "Run by a firm", "Managed by Ghar Hospitality since 2023, with a team you can call."],
     ["home", "Visit together", "Come with family, see the room and the area, and ask us anything before you decide."],
@@ -155,8 +158,8 @@ function hospitality(r) {
           <div class="tabs" role="tablist" aria-label="Amenity highlights">
             ${tabs.map(([id, t], i) => `<button role="tab" id="t-${id}" aria-controls="p-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t}</button>`).join("")}
           </div>
-          ${tabs.map(([id, , ph, h, p], i) => `<div class="tab-panel" role="tabpanel" id="p-${id}" aria-labelledby="t-${id}"${i ? " hidden" : ""}>${media(r && r.photos[i + 1], ph)}<h3>${h}</h3><p>${p}</p></div>`).join("")}
-          <p class="note">${icon("info")}<span>Shown for Vardan Living. Ask us about each PG.</span></p>
+          ${tabs.map(([id, , ph, h, p], i) => `<div class="tab-panel" role="tabpanel" id="p-${id}" aria-labelledby="t-${id}"${i ? " hidden" : ""}>${media(tabPhotos[i], ph)}<h3>${h}</h3><p>${p}</p></div>`).join("")}
+          <p class="note">${icon("info")}<span>Amenities vary by PG. See each PG's page or ask us.</span></p>
         </div>
         <div class="tile reveal" id="safety">
           ${eyebrow("Safety")}
@@ -169,6 +172,14 @@ function hospitality(r) {
     </div>
   </section>`;
 }
+
+const whyUs = () => FIRM.why && FIRM.why.length ? `
+  <section class="section" id="why">
+    <div class="container">
+      ${head(`Why ${FIRM.name}`, "Your comfort, <em>our priority</em>", FIRM.intro)}
+      <div class="amen reveal">${FIRM.why.map(([ic, t, p]) => `<div><span class="ic">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join("")}</div>
+    </div>
+  </section>` : "";
 
 const steps = () => `
   <section class="section" id="how">
@@ -210,8 +221,9 @@ function footer(pg) {
         <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required placeholder="Your name"><span class="err" id="e-name"></span></div>
         <div class="field"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile number"><span class="err" id="e-phone"></span></div>
         <div class="field"><label for="f-pg">Which PG?</label><select id="f-pg" name="pg">${pg ? "" : `<option value="">Not sure, suggest one</option>`}${options}</select></div>
+        <div class="field"><label for="f-date">Expected move-in date (optional)</label><input id="f-date" name="movein" type="date"></div>
         <button class="btn btn-ivory" type="submit">Send visit request</button>
-        <p class="form-note">Opens WhatsApp with your request ready to send.</p>
+        <p class="form-note" id="form-status" aria-live="polite">We'll call you back to fix a visit time.</p>
       </form>
     </div>
     <div class="container footer-bottom"><span>© ${new Date().getFullYear()} ${esc(FIRM.name)}. All rights reserved.</span><span>Surat, Gujarat</span></div>
@@ -228,12 +240,12 @@ function renderHome() {
         <div class="hero-copy">
           ${eyebrow(`${FIRM.name} · Since 2023`)}
           <h1>Safe, comfortable <em>PGs</em> in Surat.</h1>
-          <p class="lead">${PGS.length} well-kept PGs in prime Surat locations for students and working professionals, including a girls-only PG.</p>
+          <p class="lead">${PGS.length} well-kept PGs in prime Surat locations for students and working professionals, including a girls-only PG. ${esc(FIRM.tagline)}.</p>
           <div class="btn-row">${visitBtn(null, "btn-primary", "Book a visit")}<a class="btn btn-outline" href="#residences">See our PGs</a></div>
           ${pgPills()}
           <ul class="trust"><li>Girls-only option</li><li>Prime locations</li><li>Since 2023</li></ul>
         </div>
-        <div class="frame">${media(r && r.photos[0], "PG interior")}${rating()}</div>
+        <div class="frame">${media(r && r.photos[0], r ? `${r.name} building` : "PG building")}${rating()}</div>
       </div>
     </section>
 
@@ -245,6 +257,7 @@ function renderHome() {
     </section>
 
     ${hospitality(r)}
+    ${whyUs()}
     ${steps()}
   </main>
   ${footer(null)}
@@ -255,6 +268,8 @@ function renderPG(pg) {
   document.title = `${pg.name} | ${place(pg)} | ${FIRM.name}`;
   const others = PGS.filter((p) => p.id !== pg.id);
   const fac = pg.facilities.filter((k) => FACILITIES[k]);
+  const amen = [...fac.map((k) => [FACILITIES[k].icon, FACILITIES[k].label]), ...(pg.highlights || []).map((h) => ["star", h])];
+  const trust = [...fac.map((k) => FACILITIES[k].short || FACILITIES[k].label), ...(pg.highlights || [])].slice(0, 3);
   const mapSrc = pg.mapQuery ? `https://maps.google.com/maps?q=${encodeURIComponent(pg.mapQuery)}&z=15&output=embed` : "";
   const dir = pg.mapQuery ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(pg.mapQuery)}` : "";
   const labels = ["Building front", "Room", "Room", "Bathroom", "Common area"];
@@ -275,16 +290,16 @@ function renderPG(pg) {
           <p class="lead">${esc(pg.pitch)}</p>
           <div class="btn-row">${visitBtn(pg, "btn-primary", "Book a visit")}${callBtn(pg)}</div>
           ${quickAsk(pg, "on-dark")}
-          ${fac.length ? `<ul class="trust">${fac.slice(0, 3).map((k) => `<li>${esc(FACILITIES[k].short || FACILITIES[k].label)}</li>`).join("")}</ul>` : ""}
+          ${trust.length ? `<ul class="trust">${trust.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </div>
         <div class="frame">${media(pg.photos[0], "Building front")}${rating(pg)}</div>
       </div>
     </section>
 
-    ${fac.length ? `<section class="section" id="amenities">
+    ${amen.length ? `<section class="section" id="amenities">
       <div class="container">
         ${head("Amenities", "What's <em>included</em>", "")}
-        <div class="amen reveal">${fac.map((k) => `<div><span class="ic">${icon(FACILITIES[k].icon)}</span><h3>${esc(FACILITIES[k].label)}</h3></div>`).join("")}</div>
+        <div class="amen reveal">${amen.map(([ic, t]) => `<div><span class="ic">${icon(ic)}</span><h3>${esc(t)}</h3></div>`).join("")}</div>
       </div>
     </section>` : ""}
 
@@ -407,10 +422,24 @@ function bindForm() {
     document.getElementById("e-name").textContent = name ? "" : "Please enter your name.";
     document.getElementById("e-phone").textContent = /^\d{10}$/.test(phone) ? "" : "Please enter a 10-digit mobile number.";
     if (!name || !/^\d{10}$/.test(phone)) return;
-    const n = ((pg && pg.whatsapp) || FIRM.whatsapp).replace(/\D/g, "");
-    if (!n) { alert("WhatsApp number will be added soon."); return; }
-    const msg = `Hi, I'm ${name} (${phone}). I'd like to visit ${pg ? pg.name : "one of your PGs in Surat"}.`;
-    window.open(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    const status = document.getElementById("form-status"), btn = f.querySelector('button[type="submit"]');
+    const pgName = pg ? pg.name : "Not sure, suggest one";
+    const fallback = `<a href="${waHref(pg, true)}" target="_blank" rel="noopener">WhatsApp us</a>`;
+    btn.disabled = true; status.textContent = "Sending…";
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FIRM.visitEmail)}`, {
+      method: "POST", signal: ctl.signal,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `Visit request: ${pgName}`, _template: "table",
+        Name: name, Phone: phone, PG: pgName, "Move-in date": el["movein"].value || "Not given",
+        Page: location.href,
+      }),
+    })
+      .then((res) => res.json().then((d) => { if (!res.ok || String(d.success) !== "true") throw new Error(d.message || "failed"); }))
+      .then(() => { f.reset(); status.textContent = `Thanks, ${name}. We'll call you soon to fix a visit time.`; })
+      .catch(() => { status.innerHTML = `Couldn't send right now. Please ${fallback} or call ${esc(FIRM.phone)}.`; })
+      .finally(() => { clearTimeout(timer); btn.disabled = false; });
   });
 }
 

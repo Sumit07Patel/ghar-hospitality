@@ -221,14 +221,19 @@ function bindQuotes() {
   const slides = [...track.children], dots = [...box.querySelectorAll(".q-dots button")];
   if (slides.length < 2) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = 0, timer = 0, hold = false, seen = false;
-  const go = (i) => { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft - track.offsetLeft, behavior: still ? "auto" : "smooth" }); };
+  let cur = 0, timer = 0, hold = false, seen = false, auto = 0;
+  const mark = () => dots.forEach((d, j) => d.toggleAttribute("aria-current", j === cur));
+  const go = (i) => {
+    cur = (i + slides.length) % slides.length; mark(); auto = Date.now();
+    track.scrollTo({ left: slides[cur].offsetLeft, behavior: still ? "auto" : "smooth" });
+  };
   const stop = () => { clearInterval(timer); timer = 0; };
   const start = () => { stop(); if (!hold && seen && !document.hidden) timer = setInterval(() => go(cur + 1), 7000); };
+  // A swipe by the visitor: follow it and restart the timer. Ignore our own smooth scrolls.
   track.addEventListener("scroll", () => {
+    if (Date.now() - auto < 900) return;
     const i = Math.round(track.scrollLeft / track.clientWidth);
-    if (i !== cur) { cur = i; start(); }
-    dots.forEach((d, j) => d.toggleAttribute("aria-current", j === cur));
+    if (i !== cur) { cur = i; mark(); start(); }
   }, { passive: true });
   box.querySelectorAll(".q-btn").forEach((b) => b.addEventListener("click", () => { go(cur + Number(b.dataset.dir)); start(); }));
   dots.forEach((d, i) => d.addEventListener("click", () => { go(i); start(); }));

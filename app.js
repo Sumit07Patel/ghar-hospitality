@@ -224,7 +224,7 @@ function bindQuotes() {
   let cur = 0, timer = 0, hold = false, seen = false;
   const go = (i) => { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft - track.offsetLeft, behavior: still ? "auto" : "smooth" }); };
   const stop = () => { clearInterval(timer); timer = 0; };
-  const start = () => { stop(); if (!still && !hold && seen && !document.hidden) timer = setInterval(() => go(cur + 1), 7000); };
+  const start = () => { stop(); if (!hold && seen && !document.hidden) timer = setInterval(() => go(cur + 1), 7000); };
   track.addEventListener("scroll", () => {
     const i = Math.round(track.scrollLeft / track.clientWidth);
     if (i !== cur) { cur = i; start(); }

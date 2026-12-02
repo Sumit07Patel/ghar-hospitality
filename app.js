@@ -52,10 +52,13 @@ function quickAsk(pg, cls = "") {
 }
 const shortName = (pg) => pg.name.replace(/ Girls PG$/, "").replace(/ \(name coming soon\)$/, "");
 const realPGs = () => PGS.filter((p) => !p.placeholder);
+// Clean, root-absolute URLs (served as /<id>/index.html; see tools/prerender.mjs)
+const pgUrl = (pg) => `/${encodeURIComponent(pg.id)}/`;
+const asset = (src) => /^(https?:)?\/\//.test(src) || src.startsWith("/") ? src : `/${src}`;
 
 function media(src, label) {
   return src
-    ? `<div class="media"><img src="${esc(src)}" alt="${esc(label)}" loading="lazy"></div>`
+    ? `<div class="media"><img src="${esc(asset(src))}" alt="${esc(label)}" loading="lazy"></div>`
     : `<div class="media ph" role="img" aria-label="${esc(label)}: photo coming soon"><span class="ph-label">${icon("image")}${esc(label)}</span></div>`;
 }
 const eyebrow = (t) => `<span class="eyebrow">${esc(t)}</span>`;
@@ -67,13 +70,13 @@ const head = (kicker, title, lead, cls = "") => `
 
 /* A. Navbar */
 function nav(pg) {
-  const base = pg ? "index.html" : "";
+  const base = pg ? "/" : "";
   const links = [[`${base}#home`, "Home"], [`${base}#residences`, "Our PGs"], ["#amenities", "Amenities & safety"], ["#enquire", "Book a visit"]];
   return `
   <div class="nav-wrap"><div class="container">
     <header class="nav">
-      <a class="brand" href="index.html" aria-label="${esc(FIRM.name)} home">
-        ${FIRM.logo ? `<img src="${esc(FIRM.logo)}" alt="">` : ""}<span class="wordmark">${esc(FIRM.name)}</span><span class="city">Surat</span>
+      <a class="brand" href="/" aria-label="${esc(FIRM.name)} home">
+        ${FIRM.logo ? `<img src="${esc(asset(FIRM.logo))}" alt="">` : ""}<span class="wordmark">${esc(FIRM.name)}</span><span class="city">Surat</span>
       </a>
       <nav class="nav-links" aria-label="Sections">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
       <div class="nav-right">${waLink(pg, "wa-link", "WhatsApp")}${visitBtn(pg, "btn-primary", "Book a visit")}</div>
@@ -110,7 +113,7 @@ function pgCard(pg, i) {
       <ul class="spec">${spec || "<li>Amenities coming soon</li>"}</ul>
       <div class="pg-foot">
         <a class="tariff" href="${telHref(pg)}"><small>Room options</small><strong>Call for pricing</strong></a>
-        <a class="btn btn-primary" href="pg.html?id=${encodeURIComponent(pg.id)}"><span>View PG</span>${icon("arrow")}</a>
+        <a class="btn btn-primary" href="${pgUrl(pg)}"><span>View PG</span>${icon("arrow")}</a>
       </div>
     </div>
   </article>`;
@@ -120,7 +123,7 @@ function pgCard(pg, i) {
 const pgPills = () => `
   <nav class="pills" aria-label="Our PGs">
     <span class="pills-label">Our ${PGS.length} PGs</span>
-    <div class="pills-row">${PGS.map((p) => `<a href="pg.html?id=${encodeURIComponent(p.id)}"><span>${esc(shortName(p))}</span>${p.type ? `<small>${esc(p.type)}</small>` : `<small>${esc(p.area)}</small>`}${icon("arrow")}</a>`).join("")}</div>
+    <div class="pills-row">${PGS.map((p) => `<a href="${pgUrl(p)}"><span>${esc(shortName(p))}</span>${p.type ? `<small>${esc(p.type)}</small>` : `<small>${esc(p.area)}</small>`}${icon("arrow")}</a>`).join("")}</div>
   </nav>`;
 
 function residences(list, withFilter) {
@@ -278,7 +281,7 @@ function footer(pg) {
         <p style="max-width:44ch">Ghar Hospitality has run well-kept PGs in prime Surat locations since 2023. Room options and pricing are shared personally on call or WhatsApp.</p>
         ${quickAsk(pg, "on-dark")}
         <div class="f-cols">
-          <div><h4>Our PGs</h4><ul class="f-links">${PGS.map((p) => `<li><a href="pg.html?id=${encodeURIComponent(p.id)}">${icon("pin")}${esc(shortName(p))}${p.placeholder ? "" : ` · ${esc(p.area)}`}</a></li>`).join("")}</ul></div>
+          <div><h4>Our PGs</h4><ul class="f-links">${PGS.map((p) => `<li><a href="${pgUrl(p)}">${icon("pin")}${esc(shortName(p))}${p.placeholder ? "" : ` · ${esc(p.area)}`}</a></li>`).join("")}</ul></div>
           <div><h4>Contact</h4><ul class="f-links">${contact.length ? contact.join("") : `<li><span>Contact details coming soon</span></li>`}</ul></div>
         </div>
       </div>
@@ -296,9 +299,9 @@ function footer(pg) {
   </footer>`;
 }
 
-function renderHome() {
+function homeHTML() {
   const r = realPGs()[0];
-  document.body.innerHTML = `
+  return `
   ${nav()}
   <main>
     <section class="hero dark-sec" id="home">
@@ -331,8 +334,7 @@ function renderHome() {
   ${mobileBar()}`;
 }
 
-function renderPG(pg) {
-  document.title = `${pg.name} | ${place(pg)} | ${FIRM.name}`;
+function pgHTML(pg) {
   const others = PGS.filter((p) => p.id !== pg.id);
   const fac = pg.facilities.filter((k) => FACILITIES[k]);
   const amen = [...fac.map((k) => [FACILITIES[k].icon, FACILITIES[k].label]), ...(pg.highlights || []).map((h) => ["star", h])];
@@ -342,13 +344,13 @@ function renderPG(pg) {
   const labels = ["Building front", "Room", "Room", "Bathroom", "Common area"];
   const gallery = pg.photos.length ? pg.photos.map((s, i) => media(s, `${pg.name} photo ${i + 1}`)) : labels.map((l) => media("", l));
 
-  document.body.innerHTML = `
+  return `
   ${nav(pg)}
   <main>
     <section class="hero dark-sec">
   <div class="container subnav">
-      <a class="btn btn-outline" href="index.html#residences">${icon("back")}All PGs</a>
-      ${PGS.length > 1 ? `<nav class="seg" aria-label="Switch PG">${PGS.map((p) => `<a href="pg.html?id=${encodeURIComponent(p.id)}"${p.id === pg.id ? ' aria-current="page"' : ""}>${esc(shortName(p))}</a>`).join("")}</nav>` : ""}
+      <a class="btn btn-outline" href="/#residences">${icon("back")}All PGs</a>
+      ${PGS.length > 1 ? `<nav class="seg" aria-label="Switch PG">${PGS.map((p) => `<a href="${pgUrl(p)}"${p.id === pg.id ? ' aria-current="page"' : ""}>${esc(shortName(p))}</a>`).join("")}</nav>` : ""}
     </div>
       <div class="container hero-grid" style="margin-top:clamp(28px,5vw,48px)">
         <div class="hero-copy">
@@ -525,13 +527,15 @@ document.addEventListener("click", (e) => {
   if (a) { e.preventDefault(); alert("Contact number will be added soon."); }
 });
 
+// Pages are prerendered to static HTML by tools/prerender.mjs (crawlable without JS).
+// In the browser, a prerendered page only needs its behaviour bound; otherwise render it here.
 (function init() {
-  if (document.body.dataset.page === "pg") {
-    const id = new URLSearchParams(location.search).get("id");
-    const pg = PGS.find((p) => p.id === id);
-    if (!pg) { location.replace("index.html#residences"); return; }
-    renderPG(pg);
-  } else renderHome();
+  if (globalThis.__PRERENDER__) return;
+  const b = document.body;
+  if (!("prerendered" in b.dataset)) {
+    const pg = b.dataset.page === "pg" && PGS.find((p) => p.id === b.dataset.pg);
+    b.innerHTML = pg ? pgHTML(pg) : homeHTML();
+  }
   bindFilter();
   bindTabs();
   bindForm();

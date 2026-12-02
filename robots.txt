@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gharhospitality.in/sitemap.xml

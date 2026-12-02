@@ -33,10 +33,10 @@ Preview server `girls-pg` in `D:\Claude\.claude\launch.json` → http://localhos
 - Phone/WhatsApp +91 97267 80061, Instagram @gharhospitality (in `data.js` FIRM and the coming-soon `CONTACT` block).
 - "Book a visit" buttons jump to the `#enquire` form, which posts to formsubmit.co (`FIRM.visitEmail` = booking@gharhospitality.in, GoDaddy mail, DNS in Cloudflare). FormSubmit needs a one-time activation click per address.
 - WhatsApp links/chips open the client's chat with a short pre-typed message.
-- Photos: `Images/Vistara/*`, `Images/ApnaGhar/*`. Vardan has none yet.
+- Photos: `Images/Vistara/*`, `Images/ApnaGhar/*`. `Images/Vardan/*` (room, shared room, balcony, kitchen; no building front yet).
 
 ## Status (2026-12-02)
 - Branch `coming-soon-page`: coming-soon page built and checked on desktop + 375 px. Not committed yet.
 - Branch `client-details`: new PGs, photos, contact, email visit form. Not committed yet.
-- Waiting on client: email, Facebook, logo, Vardan photos, full addresses for Vistara/Apna Ghar, Google Maps/reviews links,
+- Waiting on client: email, Facebook, logo, full addresses for Vistara/Apna Ghar, Google Maps/reviews links,
   PIN code (395009 vs 395017), other two PGs' details, domain host setup.

@@ -76,7 +76,7 @@ const PGS = [
     // Names only. Add distances once confirmed on the map.
     nearby: ["Adajan Patia", "Anand Mahal Road BRTS stop", "Palanpur Patia", "Shalby Hospital, Adajan", "Gujarat Gas Circle"],
     reviews: "",     // Google reviews / Maps listing URL (TODO)
-    photos: [],      // TODO: photos from client
+    photos: ["Images/Vardan/1.webp", "Images/Vardan/2.webp", "Images/Vardan/3.webp", "Images/Vardan/4.webp"],
     phone: "", whatsapp: "",
   },
 ];

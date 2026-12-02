@@ -362,7 +362,7 @@ function pgHTML(pg) {
           ${quickAsk(pg, "on-dark")}
           ${trust.length ? `<ul class="trust">${trust.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </div>
-        <div class="frame">${media(pg.photos[0], "Building front")}${rating(pg)}</div>
+        <div class="frame">${media(pg.photos[0], pg.name)}${rating(pg)}</div>
       </div>
     </section>
 

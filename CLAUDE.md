@@ -1,15 +1,23 @@
 # Ghar Hospitality (pg-surat)
 
 Client site for **Ghar Hospitality**, a firm running 3 PGs in Surat: Vistara Living (Adajan Char Rasta), Apna Ghar PG (Gujarat Gas Circle), Vardan Living Girls PG (Adajan). Goal: calls and WhatsApp enquiries.
-Repo `Sumit07Patel/ghar-hospitality`. Static site, no build step.
+Repo `Sumit07Patel/ghar-hospitality`. Static site for Cloudflare Pages at https://gharhospitality.in. No build on the host; one Node script prerenders the pages.
 
 ## Files
-- `index.html` / `pg.html`: home and per-PG page, rendered by `app.js` from `data.js`.
 - `data.js`: **all content lives here** (firm, PGs, facilities). Empty `""` values are hidden by the site.
+  Optional per-PG `seoTitle` / `seoDescription` override the generated ones.
+- `app.js`: `homeHTML()` / `pgHTML(pg)` build the markup. On prerendered pages it only binds behaviour.
+- `tools/prerender.mjs`: **run `node tools/prerender.mjs` after editing `data.js` or `app.js`, and commit the output.**
+  It writes `index.html`, `<pg-id>/index.html` (clean URLs like `/vardan-living/`), `sitemap.xml` and `robots.txt`.
+  It also sets the per-page title, description, canonical, OG tags and JSON-LD (Organization / LodgingBusiness).
+  Don't hand-edit those generated files.
+- `pg.html`: noindex redirect stub so old `pg.html?id=…` links still work.
+- URLs in `app.js` are root-absolute (`/Images/…`, `/<id>/`), so pages work only when served from the repo root, not over `file://`.
+- JSON-LD deliberately leaves out price, rating/reviews and PIN code (owner rules / not confirmed yet).
 - `styles.css`: porcelain bg, graphite ink, emerald accent `#0F7A66`; Cormorant Garamond + Plus Jakarta Sans.
   (Client brand, so Sumit's matte-dark portfolio palette does not apply.)
 - `coming-soon/index.html`: standalone holding page for the client's domain while the full site isn't ready.
-  Self-contained (inline CSS). Contact buttons fill from the `CONTACT` block at the bottom; empty = hidden.
+  Self-contained (inline CSS). `noindex`, so it stays out of search. Contact buttons fill from the `CONTACT` block at the bottom; empty = hidden.
 - `owner-questions.md`: owner's answers and open questions. Git-ignored (private); read it first.
 
 ## Run

@@ -496,7 +496,9 @@ function bindForm() {
     const pgName = pg ? pg.name : "Not sure, suggest one";
     const fallback = `<a href="${waHref(pg, true)}" target="_blank" rel="noopener">WhatsApp us</a>`;
     btn.disabled = true; status.textContent = "Sending…";
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+    // FormSubmit often takes 15–30 s to answer even when the mail goes through, so wait long and say so.
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+    const slow = setTimeout(() => { status.textContent = "Still sending, this can take up to a minute. Please keep this page open…"; }, 6000);
     fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FIRM.visitEmail)}`, {
       method: "POST", signal: ctl.signal,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -508,8 +510,12 @@ function bindForm() {
     })
       .then((res) => res.json().then((d) => { if (!res.ok || String(d.success) !== "true") throw new Error(d.message || "failed"); }))
       .then(() => { f.reset(); status.textContent = `Thanks, ${name}. We'll call you soon to fix a visit time.`; })
-      .catch(() => { status.innerHTML = `Couldn't send right now. Please ${fallback} or call ${esc(FIRM.phone)}.`; })
-      .finally(() => { clearTimeout(timer); btn.disabled = false; });
+      .catch((err) => {
+        status.innerHTML = err.name === "AbortError"
+          ? `This is taking longer than usual. Your request may still reach us. If we don't call you today, please ${fallback} or call ${esc(FIRM.phone)}.`
+          : `Couldn't send right now. Please ${fallback} or call ${esc(FIRM.phone)}.`;
+      })
+      .finally(() => { clearTimeout(timer); clearTimeout(slow); btn.disabled = false; });
   });
 }
 

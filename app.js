@@ -309,7 +309,7 @@ function homeHTML() {
         <div class="hero-copy">
           ${eyebrow(`${FIRM.name} · Since 2023`)}
           <h1>Safe, comfortable <em>PGs</em> in Surat.</h1>
-          <p class="lead">${PGS.length} well-kept PGs in prime Surat locations for students and working professionals, including a girls-only PG. ${esc(FIRM.tagline)}.</p>
+          <p class="lead">${PGS.length} well-kept PGs in prime Surat locations for students and working professionals. ${esc(FIRM.tagline)}.</p>
           <div class="btn-row">${visitBtn(null, "btn-primary", "Book a visit")}<a class="btn btn-outline" href="#residences">See our PGs</a></div>
           ${pgPills()}
           <ul class="trust"><li>Girls-only option</li><li>Prime locations</li><li>Since 2023</li></ul>
@@ -366,21 +366,6 @@ function pgHTML(pg) {
       </div>
     </section>
 
-    ${amen.length ? `<section class="section" id="amenities">
-      <div class="container">
-        ${head("Amenities", "What's <em>included</em>", "")}
-        <div class="amen reveal">${amen.map(([ic, t]) => `<div><span class="ic">${icon(ic)}</span><h3>${esc(t)}</h3></div>`).join("")}</div>
-      </div>
-    </section>` : ""}
-
-    <section class="section dark-sec" id="gallery">
-      <div class="container">
-        ${head("Gallery", "A look <em>inside</em>", "")}
-        <div class="gallery" tabindex="0" aria-label="Photo gallery">${gallery.join("")}</div>
-        <p class="gallery-hint">Swipe to see more →</p>
-      </div>
-    </section>
-
     <section class="section" id="location">
       <div class="container">
         ${head("Location", pg.address ? `In the heart of <em>${esc(pg.area)}</em>` : "Location <em>coming soon</em>", "")}
@@ -394,6 +379,21 @@ function pgHTML(pg) {
         </div>
       </div>
     </section>
+
+    <section class="section dark-sec" id="gallery">
+      <div class="container">
+        ${head("Gallery", "A look <em>inside</em>", "")}
+        <div class="gallery" tabindex="0" aria-label="Photo gallery">${gallery.join("")}</div>
+        <p class="gallery-hint">Swipe to see more →</p>
+      </div>
+    </section>
+
+    ${amen.length ? `<section class="section" id="amenities">
+      <div class="container">
+        ${head("Amenities", "What's <em>included</em>", "")}
+        <div class="amen reveal">${amen.map(([ic, t]) => `<div><span class="ic">${icon(ic)}</span><h3>${esc(t)}</h3></div>`).join("")}</div>
+      </div>
+    </section>` : ""}
 
     <section class="section dark-sec">
       <div class="container">

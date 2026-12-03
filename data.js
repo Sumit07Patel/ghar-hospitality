@@ -31,7 +31,7 @@ const PGS = [
   {
     id: "vistara-living",
     name: "Vistara Living",
-    type: "",           // shown as a tag on the card and page; "" if not a girls-only PG
+    type: "Boys PG",    // shown as a tag on the card and page
     area: "Adajan Char Rasta",
     pitch: "Rooms with their own toilet and bathroom near Adajan Char Rasta, with a direct view of Badrinarayan Temple.",
     locality: "Near Adajan Char Rasta, Surat",
@@ -48,7 +48,7 @@ const PGS = [
   {
     id: "apna-ghar",
     name: "Apna Ghar PG",
-    type: "",
+    type: "Boys PG",
     area: "Gujarat Gas Circle",
     pitch: "Comfortable rooms in a peaceful, homely place near Gujarat Gas Circle, well connected to major locations.",
     locality: "Near Gujarat Gas Circle, Surat",
@@ -67,7 +67,7 @@ const PGS = [
     name: "Vardan Living Girls PG",
     type: "Girls PG",
     area: "Adajan",
-    pitch: "Prime location on Anand Mahal Road, Adajan, close to daily needs, hospitals and BRTS.",
+    pitch: "Near Prime Arcade on Anand Mahal Road, Adajan, close to daily needs, hospitals and BRTS.",
     locality: "Anand Mahal Road, near Neelkanth Society, Adajan",
     address: "Gail Tower, near Neelkanth Society, Anand Mahal Road, Palanpur Patia, Adajan, Surat 395009",
     mapQuery: "Gail Tower, Anand Mahal Road, Palanpur Patia, Adajan, Surat",

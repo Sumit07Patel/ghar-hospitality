@@ -133,7 +133,7 @@ const write = (rel, text) => {
 write("index.html", page({
   urlPath: "/",
   title: `PG in Surat for Students & Working Professionals | ${FIRM.name}`,
-  desc: `${PGS.length} safe, comfortable PGs in Adajan, Surat for students and working professionals, including a girls-only PG. Call or WhatsApp ${FIRM.name} for room options.`,
+  desc: `${PGS.length} safe, comfortable PGs in Adajan, Surat for students and working professionals. Call or WhatsApp ${FIRM.name} for room options.`,
   image: DEFAULT_IMAGE,
   imageAlt: `${FIRM.name} PG building in Surat`,
   ld: [org, website],

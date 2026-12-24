@@ -105,8 +105,8 @@ function pgCard(pg, i) {
   const feats = [...pg.facilities.filter((k) => FACILITIES[k]).map((k) => FACILITIES[k].short || FACILITIES[k].label), ...(pg.highlights || [])];
   const spec = feats.slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join("");
   return `
-  <article class="pg-card reveal" data-area="${esc(pg.placeholder ? "" : pg.area)}">
-    <div class="pg-photo">${media(pg.photos[0], pg.name)}<span class="hood">${esc(pg.placeholder ? "Surat" : pg.area)}</span>${pg.type ? `<span class="tag">${esc(pg.type)}</span>` : ""}</div>
+  <article class="pg-card${pg.soon ? " soon" : ""} reveal" data-area="${esc(pg.placeholder ? "" : pg.area)}">
+    <div class="pg-photo">${media(pg.photos[0], pg.name)}<span class="hood">${esc(pg.placeholder && !pg.soon ? "Surat" : pg.area)}</span>${pg.soon ? `<span class="tag soon-tag">Coming soon</span>` : pg.type ? `<span class="tag">${esc(pg.type)}</span>` : ""}</div>
     <div class="pg-body">
       <h3>${esc(pg.name)}</h3>
       <p class="pg-loc">${icon("pin")}<span>${esc(pg.locality || (pg.placeholder ? "Location details coming soon" : place(pg)))}</span></p>

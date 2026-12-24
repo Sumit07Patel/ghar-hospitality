@@ -76,7 +76,26 @@ const PGS = [
     // Names only. Add distances once confirmed on the map.
     nearby: ["Adajan Patia", "Anand Mahal Road BRTS stop", "Palanpur Patia", "Shalby Hospital, Adajan", "Gujarat Gas Circle"],
     reviews: "",     // Google reviews / Maps listing URL (TODO)
-    photos: ["Images/Vardan/1.webp", "Images/Vardan/2.webp", "Images/Vardan/3.webp", "Images/Vardan/4.webp"],
+    photos: ["Images/Vardan/1.jpeg", "Images/Vardan/2.jpeg", "Images/Vardan/3.jpeg", "Images/Vardan/4.jpeg",
+             "Images/Vardan/5.jpeg", "Images/Vardan/6.jpeg", "Images/Vardan/7.jpeg"],
+    phone: "", whatsapp: "",
+  },
+  {
+    id: "new-pg",
+    placeholder: true,
+    soon: true,        // card gets the "Coming soon" look
+    name: "Our newest PG",
+    type: "",
+    area: "TGB Circle",
+    pitch: "Our newest PG, opening soon near TGB Circle, LP Savani Road, Surat. Details coming soon.",
+    locality: "Near TGB Circle, LP Savani Road, Surat",
+    address: "",
+    mapQuery: "TGB Circle, LP Savani Road, Surat",
+    facilities: [],
+    highlights: ["Opening soon"],
+    nearby: ["TGB Circle", "LP Savani Road"],
+    reviews: "",
+    photos: ["Images/commingSoon.jpeg"],
     phone: "", whatsapp: "",
   },
 ];

@@ -398,3 +398,9 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .q-dots button { width: 28px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .q-dots button::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .3s ease, width .3s ease; }
 .q-dots button[aria-current]::after { width: 18px; border-radius: 3px; background: var(--brass); }
+
+/* New PG: "Coming soon" card */
+.pg-card.soon { border: 1.5px dashed var(--accent, #0F7A66); background: linear-gradient(180deg, #F1F8F5, var(--card)); }
+.pg-card.soon .pg-photo img { filter: saturate(.85) brightness(.92); }
+.tag.soon-tag { background: #fff; color: #0F7A66; border: 1px solid #0F7A66; }
+.pg-card.soon .pg-photo::after { content: "Coming soon"; position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; text-align: center; color: #fff; font: 600 1.35rem/1 "Cormorant Garamond", serif; letter-spacing: .12em; text-transform: uppercase; background: linear-gradient(0deg, rgba(14,16,19,.7), transparent); pointer-events: none; }
